@@ -10,5 +10,5 @@ slug: algorithm
 
 # (Optional) Write a short (~150 characters) description of this featured tag.
 description: >
-   Algorithm
+   알고리즘 관련 글
 ---

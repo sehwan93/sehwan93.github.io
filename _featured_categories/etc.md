@@ -10,5 +10,5 @@ slug: etc
 
 # (Optional) Write a short (~150 characters) description of this featured tag.
 description: >
-   etc
+   개발 도구 관련 글
 ---

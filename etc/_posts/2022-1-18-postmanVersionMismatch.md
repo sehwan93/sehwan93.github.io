@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "[Postman] postman Version mismatch detected 포스트맨 구버전 실행"
+tags: [misc]
 categories: [etc]
 comments: true
 ---

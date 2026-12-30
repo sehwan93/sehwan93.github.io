@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "[JAVA/redis] 레디스 병렬처리 해도 될까? HashMap 그리고 ParallelStream UnknownRedisException "
-tags: [JAVA/Redis/thread]
+tags: [JAVA,Redis,Thread]
 categories: [java]
 comments: true
 ---

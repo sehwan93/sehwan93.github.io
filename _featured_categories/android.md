@@ -10,5 +10,5 @@ slug: android
 
 # (Optional) Write a short (~150 characters) description of this featured tag.
 description: >
-   Android
+   Android 관련 글
 ---

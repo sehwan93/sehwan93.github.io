@@ -1,11 +1,10 @@
 ---
 layout: post
 title: "[ORACLE] 특정 테이블에 없는 데이터 조인으로 조회하기"
-categories: [ORACLE]
+tags: [db]
+categories: [oracle]
 comments: true
 ---
-
-# 특정 테이블에 없는 데이터 조인으로 조회하기
 
 사은품이 지급 되지 않은 주문 데이터를 뽑아야 하는 상황이 생겼다.
 

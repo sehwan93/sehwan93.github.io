@@ -13,28 +13,28 @@
 home:                  Home
 pages:                 Pages
 posts:                 Posts
-about:                 About
-related_posts:         Related Posts
+about:                 소개
+related_posts:         관련 글
 other_projects:        Other Projects
-comments:              Comments
+comments:              댓글
 jump_to:               Jump to
 navigation:            Navigation
 social:                Social
 links:                 Links
 pagination:            Pagination
-newer:                 Newer
-older:                 Older
+newer:                 최신 글
+older:                 이전 글
 back:                  Back
 permalink:             Permalink
 permalink_icon:        icon-link
 templates:             Templates (for web app)
 present:               present
 
-loading:               Loading…
-redirecting:           Redirecting…
+loading:               불러오는 중…
+redirecting:           이동 중…
 
 continue_reading:      >
-  Continue reading <!--post_title-->
+  <!--post_title--> 이어서 읽기
 
 cookies_banner:
   text:                >
@@ -42,34 +42,33 @@ cookies_banner:
   okay:                Okay
 
 not_found:
-  title:               '404: Page Not Found'
+  title:               '페이지를 찾을 수 없습니다'
   message:             |
-    Sorry, we've misplaced that URL or it's pointing to something that doesn't exist.
-    <!--home_link--> to try finding it again.
-  home_link:           Head back home
+    주소가 바뀌었거나 없는 페이지입니다. <!--home_link-->
+  home_link:           홈으로 돌아가기
 
 error:
-  title:               Error
+  title:               오류
   message:             |
-    Sorry, an error occurred while loading <!--link-->.
+    페이지를 불러오지 못했습니다: <!--link-->
 
 # Separators
 # ---------------------------------------------------------------------------------------
 colon:                 ':'
 separator:             '|'
-category_start:        'in '
+category_start:        '· '
 category_spearator:    ' / '
-tag_start:             'on '
-tag_separator:         ', '
+tag_start:             '· #'
+tag_separator:         ', #'
 from_to_separator:     '–'
 
 # Date formats
 # ---------------------------------------------------------------------------------------
 date_formats:
-  post:                '%d %b %Y'
-  related_post:        '%d %b %Y'
+  post:                '%Y.%m.%d'
+  related_post:        '%Y.%m.%d'
   list_group_by:       '%Y'
-  list_entry:          '%d %b'
+  list_entry:          '%m.%d'
   project:             '%Y'
   projects_group_by:   '%Y'
   resume:              '%b %Y'
