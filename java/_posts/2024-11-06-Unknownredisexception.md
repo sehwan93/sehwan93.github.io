@@ -61,6 +61,8 @@ list.parallelStream().forEach(a -> {
         hashMap.put("A","A");
     }
 });
+// 병렬로 도는 중에는 리스트에서 지울 수 없으니 끝난 뒤에 한번에 제거
+list.removeIf(a -> "xx".equals(a.get("A")));
 // 이 아래는 캐쉬 없는 값들 쿼리 조회
 ```
 

@@ -9,8 +9,8 @@ comments: true
 
 환경
 
-프레임워크 : Spring Boot 2.3.1
-빌드툴 : gradle
+프레임워크 : Spring Boot 2.3.1  
+빌드툴 : gradle  
 개발환경 : IntelliJ
 
 Spring Boot로 개발되어있는 프로젝트를 clone 받은 후 gradle 빌드까지 무난하게 성공.

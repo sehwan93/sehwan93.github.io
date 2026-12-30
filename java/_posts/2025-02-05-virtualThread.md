@@ -151,6 +151,20 @@ isVirtual : false
 
 thread pin 현상 때문일 것으로 추측 중. 
 
+> 주의 : 위의 변경 소스는 5초 타임아웃이 걸려도 5초만에 응답이 나가지 않는다.
+
+try 블록이 끝날 때 executor의 close()가 호출되는데, close()는 남아있는 작업이 전부 끝날 때까지 기다린다.
+
+(기존 소스는 executor에 맡긴 작업이 없어서 바로 끝났다)
+
+타임아웃 시 바로 응답하려면 finally에서 shutdown() 대신 shutdownNow()를 호출해서 남은 작업에 인터럽트를 걸어줘야 한다.
+
+```java
+        } finally {
+            executor.shutdownNow();
+        }
+```
+
 참고 : <https://waterfogsw.tistory.com/72>
 
 참고 : <https://wedul.tistory.com/726>

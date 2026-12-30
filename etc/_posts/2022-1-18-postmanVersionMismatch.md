@@ -34,3 +34,5 @@ Looks like you've used a newer version of the Postman app on this system. Please
 C:/Users/{user}/AppData/Roaming/Postman
 ```
 해당 경로를 삭제하고 구버전을 재설치 하면 정상적으로 실행이 된다.
+
+단, 이 폴더에는 포스트맨 데이터가 들어있다. 계정에 동기화하지 않은 컬렉션은 같이 사라질 수 있으니 지우기 전에 Export 하거나 폴더를 백업해두자.

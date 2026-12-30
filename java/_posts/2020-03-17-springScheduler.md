@@ -28,16 +28,16 @@ Spring 버전 : 3.0.5
 context-scheduler.xml 파일을 추가했다. 기존 xml에 추가해도 되지만 파일을 새로 만드는게 관리하는데 편할 것 같아서 추가.
 
 ```xml
-	<?xml version="1.0" encoding="UTF-8"?>
-	<beans xmlns="http://www.springframework.org/schema/beans"
-		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-		xmlns:task="http://www.springframework.org/schema/task"
-		xsi:schemaLocation="http://www.springframework.org/schema/beans
-							http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
-							http://www.springframework.org/schema/task
-							http://www.springframework.org/schema/task/spring-task-3.0.xsd">
-							<task:annotation-driven />
-	</beans>
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:task="http://www.springframework.org/schema/task"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+						http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+						http://www.springframework.org/schema/task
+						http://www.springframework.org/schema/task/spring-task-3.0.xsd">
+						<task:annotation-driven />
+</beans>
 ```
 
 

@@ -13,7 +13,7 @@ comments: true
 
 ~~~sql
 SELECT  *
-FROM    ORDER O
+FROM    ORDERS O
 WHERE   GIFT_NO NOT IN (
                             SELECT GIFT_NO
                             FROM   GIFT
@@ -29,13 +29,13 @@ WHERE   GIFT_NO NOT IN (
 
 ~~~sql
 SELECT  *
-FROM    ORDER O,GIFT G
+FROM    ORDERS O,GIFT G
 WHERE   O.GIFT_NO  = G.GIFT_NO(+)
 AND     O.GIFT_SEQ = G.GIFT_SEQ(+)
 AND     G.GIFT_NO IS NULL
 ~~~
 
-아우터 조인을 통해 ORDER 에는 데이터가 있으나 GIFT 에는 데이터가 없는 데이터까지 전부를 뽑아낸다.
+아우터 조인을 통해 ORDERS 에는 데이터가 있으나 GIFT 에는 데이터가 없는 데이터까지 전부를 뽑아낸다.
 단순 조인을 하면 GIFT 테이블에 데이터가 없는 데이터는 안나오기 때문에 아우터로 걸어야 한다. 
 
 그 중 GIFT 테이블의 PK 가 없는 데이터를 걸러내는 방식.

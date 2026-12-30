@@ -37,11 +37,13 @@ INSERT 도 아니고 SELECT 하는데 타입이 잘못 됬다니. 이게 무엇�
 
 ----
 
-## ORACLE의 에러가 아닌 Mybatis에서 발생하는 에러.
+## ORACLE DB의 에러가 아닌 Mybatis 설정 때문에 발생하는 에러.
 
-**SQLException 이기에 오라클 에러인 줄 알았는데 구글링 결과 Mybatis 에러.**
+**SQLException 이기에 오라클 에러인 줄 알았는데 구글링 결과 Mybatis 때문에 나는 에러.**
 
 Java에서 넘긴 파라미터 중 NULL이 있을 경우 발생한다고 한다.
+
+Mybatis는 타입을 지정하지 않은 NULL을 OTHER(1111) 타입으로 넘기는데, 오라클 JDBC 드라이버가 이 타입을 받지 못해서 에러를 던지는 것.
 
 ### 아니 근데 분명히 다른데선 잘 돌아갔는데?
 
@@ -52,19 +54,21 @@ Java에서 넘긴 파라미터 중 NULL이 있을 경우 발생한다고 한다.
 #{param}
 
 --NULL을 허용한 파라미터
-NULL
 #{param,jdbcType=VARCHAR}
 ```
 
+단, 이렇게 하면 에러만 사라질 뿐 WHERE ID = NULL 은 항상 0건이 조회된다.
+
+값이 NULL인 데이터를 찾아야 한다면 IS NULL 로 조건을 따로 나눠야 한다.
+
 ---
 
-## * 언제 그걸 다 붙이고 있냐 OR 우리 시스템은 그거 없어도 NULL 잘 들어가던데??
+## 언제 그걸 다 붙이고 있냐 OR 우리 시스템은 그거 없어도 NULL 잘 들어가던데??
 
 mybatis XML 설정 파일에 NULL을 허용하는 방법이 있다고 한다. ( 필자는 혼자 개발하는 시스템이 아니기에 적용하진 않았다. )
 
 ```xml
 <settings> 
-    <setting name="cacheEnabled" value="false" />
     <setting name="jdbcTypeForNull" value="NULL" /> 
 </settings>
 ```

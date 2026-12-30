@@ -47,7 +47,7 @@ iBatis의 selectKey를 통해 Insert 하면서 동시에 key값을 받아오는 
 		<selectKey keyProperty="userCd" resultClass="Integer">
 			SELECT SEQ_TEST.NEXTVAL FROM DUAL
 		</selectKey>
-		INSERT INTO USER(
+		INSERT INTO USERS(
 				   	USER_CD,
 				   	NAME
 					)
