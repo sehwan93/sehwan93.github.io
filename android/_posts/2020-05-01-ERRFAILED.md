@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "[Android/웹뷰] PWA를 도입한 안드로이드 웹뷰에서 net:ERR_FAILED 발생하는 이슈"
+description: "웹뷰에서 뒤로가기 시 간헐적으로 나던 오류를 추적하고, 서비스 워커의 fetch 기능을 삭제하기까지의 과정"
 tags: [misc]
 categories: [android]
 comments: true

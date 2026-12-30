@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "[ORACLE] 특정 테이블에 없는 데이터 조인으로 조회하기"
+description: "키가 두 개인 테이블에서 아우터 조인으로 한쪽에 없는 데이터를 찾는 방법"
 tags: [db]
 categories: [oracle]
 comments: true

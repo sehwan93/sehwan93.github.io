@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "[java] Jar 파일 쉽게 GUI로 추가/수정/삭제 하는 법(7zip)"
+description: "압축을 풀지 않고 7zip으로 jar 안의 파일을 추가, 수정, 삭제하는 방법"
 tags: [JAVA]
 categories: [java]
 comments: true

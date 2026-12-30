@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "[Linux]리눅스에서 자주 쓰는 명령어와 자주 쓰는 옵션 모음 1탄(cd,pwd,ls,df,du)"
+description: "cd, pwd, ls, df, du 명령어의 쓰임과 자주 쓰는 옵션"
 tags: [Linux,Unix]
 categories: [build]
 comments: true

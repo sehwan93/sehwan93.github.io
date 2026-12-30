@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "[Oracle 클라우드] 오라클 클라우드 가입 오류 해결 방법 (트랜잭션 을 처리하는 중 오류 발생)"
+description: "오라클 클라우드 가입 중 나온 트랜잭션 오류를 여러 방법으로 시도한 끝에 라이브 채팅으로 해결한 과정"
 tags: [misc]
 categories: [oracle]
 comments: true

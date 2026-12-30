@@ -1,0 +1,28 @@
+{% comment %}
+  테마가 페이지를 이동할 때 본문만 바꾸므로, 사이드바에서 보고 있는 메뉴를 그때마다 다시 표시한다.
+  글에서는 날짜 옆의 카테고리와 태그 링크 중 메뉴에 있는 것을 찾는다.
+  HTML 압축으로 줄바꿈이 사라지므로 이 스크립트에는 한 줄 주석을 쓰지 않는다.
+{% endcomment %}
+<script>
+(function () {
+  var toArray = function (list) { return Array.prototype.slice.call(list); };
+  var items = toArray(document.querySelectorAll('.sidebar-nav-item'));
+  var mark = function () {
+    var paths = [location.pathname].concat(
+      toArray(document.querySelectorAll('.layout-post .post-date a')).map(function (a) { return a.pathname; })
+    );
+    var current = items.filter(function (a) { return paths.indexOf(a.pathname) !== -1; })[0];
+    items.forEach(function (a) {
+      a.classList.toggle('active', a === current);
+      if (a === current) {
+        a.setAttribute('aria-current', a.pathname === location.pathname ? 'page' : 'true');
+      } else {
+        a.removeAttribute('aria-current');
+      }
+    });
+  };
+  var pushState = document.querySelector('hy-push-state');
+  if (pushState) { pushState.addEventListener('hy-push-state-after', mark); }
+  mark();
+})();
+</script>

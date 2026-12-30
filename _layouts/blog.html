@@ -1,0 +1,27 @@
+---
+# 테마의 blog 레이아웃을 대신한다. 글마다 제목, 한 줄 요약(description), 날짜, 메뉴 이름만 보여준다.
+layout: base
+---
+
+<h1 class="sr-only">{{ site.title }}</h1>
+
+<ul class="post-summaries">
+  {% for post in paginator.posts %}
+    {% assign menu = nil %}
+    {% for tag in post.tags %}
+      {% unless menu %}{% assign menu = site.featured_tags | where: "slug", tag | first %}{% endunless %}
+    {% endfor %}
+    {% unless menu %}{% assign menu = site.featured_categories | where: "slug", post.categories.first | first %}{% endunless %}
+    {% assign auto_summary = post.excerpt | strip_html | strip_newlines | truncate: 100 %}
+    <li>
+      <h2 class="h3"><a href="{{ post.url | relative_url }}" class="flip-title">{{ post.title }}</a></h2>
+      <p class="post-summary">{{ post.description | default: auto_summary }}</p>
+      <p class="post-meta heading faded fine">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: site.data.strings.date_formats.post }}</time>
+        {% if menu %}· <a href="{{ menu.url | relative_url }}">{{ menu.title }}</a>{% endif %}
+      </p>
+    </li>
+  {% endfor %}
+</ul>
+
+{% include components/pagination.html %}

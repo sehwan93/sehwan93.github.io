@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "[리눅스].bash_profile의 용도,위치와 적용방법(source)"
+description: ".bash_profile의 역할과 위치, 수정한 내용을 source로 바로 적용하는 방법"
 tags: [리눅스]
 categories: [build]
 comments: true

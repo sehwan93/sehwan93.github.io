@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "[JAVA] Executors.newVirtualThreadPerTaskExecutor() 명시적 선언"
+description: "가상 스레드로 바꾼 뒤 응답이 느려진 원인과 CompletableFuture에 실행기를 넘겨 개선한 과정"
 tags: [JAVA]
 categories: [java]
 comments: true

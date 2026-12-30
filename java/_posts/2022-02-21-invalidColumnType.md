@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "[JAVA/Mybatis] invalid column type 1111 오류"
+description: "MyBatis 파라미터에 NULL이 들어갈 때 나는 1111 오류의 원인과 jdbcType 설정 방법"
 tags: [JAVA]
 categories: [java]
 comments: true

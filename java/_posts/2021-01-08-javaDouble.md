@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "[JAVA] JAVA Double 소수점 반올림 오차 (java double 0.1의 정확도)"
+description: "수수료가 1원씩 어긋난 원인인 double 오차와 BigDecimal로 정확히 계산하는 방법"
 tags: [JAVA]
 categories: [java]
 comments: true

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "[JAVA/redis] 레디스 병렬처리 해도 될까? HashMap 그리고 ParallelStream UnknownRedisException "
+description: "레디스 조회를 병렬로 바꿔 응답 시간을 줄이고, 그 과정에서 만난 HashMap과 스레드 문제를 정리한 기록"
 tags: [JAVA,Redis,Thread]
 categories: [java]
 comments: true

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "[Postman] postman Version mismatch detected 포스트맨 구버전 실행"
+description: "포스트맨을 구버전으로 되돌린 뒤 실행되지 않을 때, 남은 데이터 폴더를 지우고 다시 설치해 해결하는 방법"
 tags: [misc]
 categories: [etc]
 comments: true

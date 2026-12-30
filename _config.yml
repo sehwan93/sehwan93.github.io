@@ -84,7 +84,7 @@ paginate_path:         /page-:num/
 accent_image:
   background:          rgb(25,55,71)
   overlay:             false
-accent_color:          rgb(79,177,186)
+accent_color:          rgb(20,120,130)
 
 # This is used for the `theme-color` meta tag,
 # which changes the background color of the browser UI in certain browsers.
@@ -110,6 +110,8 @@ defaults:
     values:
       image:           /assets/img/og-default.png
       hide_image:      true
+      # description은 첫 화면 목록, 검색 결과, 공유 미리보기에 쓰고 글 안에서는 보이지 않게 한다.
+      hide_description: true
   # 검색엔진에 올릴 필요가 없는 파일은 사이트맵에서 뺀다. (Resume.pdf는 테마에 들어 있는 견본)
   - scope:
       path:            assets/Resume.pdf
@@ -186,7 +188,7 @@ hydejack:
 
   # Code blocks and tables "break" the layout by spanning the full available width.
   # Set this to true if you want them to be the same width as other content.
-  no_break_layout:     false
+  no_break_layout:     true
 
   # Set to `true` if you do not want to expose your resume and projects
   # in machine-readable formats.

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "[Spring/java] LifecycleProcessor not initialized - call 'refresh' before invoking lifecycle methods via the context"
+description: "서버 기동 시 난 LifecycleProcessor 에러를 JDK 설정과 Maven Install로 해결한 과정"
 tags: [JAVA,Spring]
 categories: [java]
 comments: true

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "[Oracle/iBatis/Java] SelectKey Insert 후에 Key 값 바로 가져오기"
+description: "iBatis의 selectKey로 INSERT와 동시에 키 값을 받아 이후 UPDATE에 쓰는 방법"
 tags: [db]
 categories: [oracle]
 comments: true

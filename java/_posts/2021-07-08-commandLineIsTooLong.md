@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "[IntelliJ] IntelliJ 빌드,실행 시 Command line is too long. Shorten command line for ... 에러"
+description: "IntelliJ 실행 설정을 JAR manifest로 바꿔 명령줄 길이 에러를 해결한 방법"
 tags: [JAVA,IntelliJ]
 categories: [java]
 comments: true

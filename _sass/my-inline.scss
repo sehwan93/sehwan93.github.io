@@ -1,10 +1,41 @@
 // You can add CSS rules here that will be inlined into each document.
 
 // 테마 CSS가 나중에 불려와 body의 값을 덮어쓰므로 html body로 지정한다
-html body { --font-weight-heading: 700; }
+html body {
+  --font-weight-heading: 700;
+  --text-muted: #666;
+}
+
+// 코드 주석도 배경과 구분되게 진하게 한다
+html .highlight {
+  .c, .c1, .cm, .cp, .cs { color: #696b73; }
+}
 
 // 한글은 단어 단위로 줄을 바꾸고, 긴 영문 제목은 모바일에서 화면 밖으로 잘리지 않게 한다
 h1, h2, h3, .h4 {
   word-break: keep-all;
   overflow-wrap: anywhere;
+}
+
+// 어두운 사이드바에서 보고 있는 메뉴와 키보드 위치를 표시한다
+.sidebar a.sidebar-nav-item.active {
+  color: #7fd3da;
+  border-bottom-color: #7fd3da;
+  box-shadow: inset 0 -1px #7fd3da;
+}
+.sidebar :focus { outline-color: #fff !important; }
+
+// 첫 화면의 글 목록
+.post-summaries {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 3rem;
+
+  > li { padding: 1.5rem 0; }
+  > li:first-child { padding-top: 0; }
+  > li + li { margin-top: 0; border-top: 1px solid var(--border-color); }
+
+  h2 { margin: 0 0 .5rem; }
+  .post-summary { margin-bottom: .5rem; word-break: keep-all; overflow-wrap: anywhere; }
+  .post-meta { margin-bottom: 0; }
 }

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "[알고리즘]해커랭크 다시 시작"
+description: "해커랭크를 다시 시작해 Problem Solving 문제를 풀고 첫 번째 별을 딴 기록"
 tags: [misc]
 categories: [algorithm]
 comments: true

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "[Spring/java] Spring Scheduler 사용법"
+description: "@Scheduled로 작업을 주기적으로 실행하는 방법과 cron, fixedDelay, fixedRate의 차이"
 tags: [JAVA,Spring]
 categories: [java]
 comments: true

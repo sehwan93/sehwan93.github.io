@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "[JavaScript/Jquery]Input과 keyup을 이용한 테이블 실시간 검색"
-description: "[JavaScript/Jquery]Input과 keyup을 이용한 테이블 실시간 검색"
+description: "입력한 글자가 들어 있는 행만 남기는 jQuery 테이블 검색 코드"
 tags: [misc,JavaScript,Jquery]
 categories: [javascript]
 comments: true

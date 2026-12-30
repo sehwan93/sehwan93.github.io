@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "[JAVA] Java Map To Dto / List&lt;Map&gt; To List&lt;Dto&gt; 또는 Json to Map / JsonArray to List "
+description: "Jackson ObjectMapper로 JSON, Map, DTO와 각각의 List를 서로 변환하는 코드 모음"
 tags: [JAVA]
 categories: [java]
 comments: true

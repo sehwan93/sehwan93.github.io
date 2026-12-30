@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "[SpringBoot] Spring Boot 내장 톰캣 이용한 Jar 실행 방법(포트 변경) 및 80포트 Permission denied 에러"
+description: "Spring Boot jar를 실행하고 포트를 바꾸는 방법, 80포트 권한 에러의 해결 방법"
 tags: [JAVA,IntelliJ]
 categories: [java]
 comments: true

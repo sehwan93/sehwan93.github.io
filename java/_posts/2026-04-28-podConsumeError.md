@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Batch 토픽 발행과 수천 개 파드의 동시 몽고 조회 : 시스템 장애를 막는 분산 전략"
+description: "모든 파드가 한꺼번에 DB를 조회하는 문제를 놓고 해결책을 비교해 jitter 패턴을 고른 과정"
 tags: [JAVA]
 categories: [java]
 comments: true
