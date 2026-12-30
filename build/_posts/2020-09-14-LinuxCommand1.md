@@ -18,7 +18,7 @@ comments: true
 굳이 마우스까지 가지 않아도 되는 CLI의 편리함을 모두가 알았으면 해서.. 그리고 언제 삭제될 지 모르는 포스트잇에 보관되어있는 자주 쓰는 명령어들을 정리해보려고 한다.
 
 
-# 1. cd ( Change Directory )
+## 1. cd ( Change Directory )
 
 경로를 변경하는 명령어. 따로 설명할게 없다.
 
@@ -27,11 +27,11 @@ cd .. ( 상위 디렉토리 )
 cd ~ ( home 디렉토리 )
 
 
-# 2. pwd ( Print Working Directory )
+## 2. pwd ( Print Working Directory )
 
 현재 위치를 알려주는 명령어. 역시나 설명할게 없다.
 
-# 3. ls ( List )
+## 3. ls ( List )
 
 파일의 목록을 알려주는 명령어.
 
@@ -39,7 +39,7 @@ cd ~ ( home 디렉토리 )
 
 *ls -al 을 alias 로 ll로 등록해놓고 쓰면 훨씬 빠르게 쓸 수 있다*
 
-# 4. df ( Disk Free )
+## 4. df ( Disk Free )
 
 디스크들의 남은 용량들을 표시해주는 명령어.
 
@@ -53,7 +53,7 @@ cd ~ ( home 디렉토리 )
  # 메가바이트 표시 로 자주 쓰고 있다.
 ```
 
-# 5. du ( Disk Usage )
+## 5. du ( Disk Usage )
 
 디렉토리들의 디스크 사용량을 표시해주는 명령어.
 

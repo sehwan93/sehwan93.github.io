@@ -33,7 +33,7 @@ comments: true
 
 ---
 
-### 80포트 Permission denied
+## 80포트 Permission denied
 
  일반적으로 Linux에서는 0~1023 포트는 root 사용자만 사용 할 수 있다. 그렇기 때문에 해결방법은
  

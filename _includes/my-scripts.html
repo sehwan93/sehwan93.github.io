@@ -1,6 +1,7 @@
 {% comment %}
-  테마가 페이지를 이동할 때 본문만 바꾸므로, 사이드바에서 보고 있는 메뉴를 그때마다 다시 표시한다.
-  글에서는 날짜 옆의 카테고리와 태그 링크 중 메뉴에 있는 것을 찾는다.
+  테마가 페이지를 이동할 때 본문만 바꾸므로, 아래 두 가지를 그때마다 다시 한다.
+  - mark: 사이드바에서 보고 있는 메뉴를 표시한다. 글에서는 날짜 옆의 카테고리와 태그 링크 중 메뉴에 있는 것을 찾는다.
+  - addCopyButtons: 코드 상자마다 복사 버튼을 붙인다.
   HTML 압축으로 줄바꿈이 사라지므로 이 스크립트에는 한 줄 주석을 쓰지 않는다.
 {% endcomment %}
 <script>
@@ -21,8 +22,43 @@
       }
     });
   };
+  var copy = function (code) {
+    var text = code.textContent.replace(/\s+$/, '');
+    if (navigator.clipboard) { return navigator.clipboard.writeText(text); }
+    var box = document.createElement('textarea');
+    box.value = text;
+    box.style.position = 'fixed';
+    box.style.opacity = '0';
+    document.body.appendChild(box);
+    box.select();
+    var done = document.execCommand('copy');
+    document.body.removeChild(box);
+    return done ? Promise.resolve() : Promise.reject();
+  };
+  var addCopyButtons = function () {
+    toArray(document.querySelectorAll('#_main div.highlighter-rouge')).forEach(function (box) {
+      var code = box.querySelector('pre code');
+      if (!code || box.querySelector('.copy-btn')) { return; }
+      var button = document.createElement('button');
+      var timer;
+      var show = function (label) {
+        button.textContent = label;
+        clearTimeout(timer);
+        timer = setTimeout(function () { button.textContent = '복사'; }, 1500);
+      };
+      button.type = 'button';
+      button.className = 'copy-btn';
+      button.textContent = '복사';
+      button.setAttribute('aria-live', 'polite');
+      button.addEventListener('click', function () {
+        copy(code).then(function () { show('복사됨'); }, function () { show('복사 실패'); });
+      });
+      box.appendChild(button);
+    });
+  };
+  var update = function () { mark(); addCopyButtons(); };
   var pushState = document.querySelector('hy-push-state');
-  if (pushState) { pushState.addEventListener('hy-push-state-after', mark); }
-  mark();
+  if (pushState) { pushState.addEventListener('hy-push-state-after', update); }
+  update();
 })();
 </script>

@@ -19,7 +19,7 @@ API 자체도 호출량이 많은데 해당 API 호출 시 20개정도의 API를
 
 -----
 
-# 기존 소스
+## 기존 소스
 
 ```java
     try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
@@ -63,7 +63,7 @@ Thread[#107,ForkJoinPool.commonPool-worker-1,5,VirtualThreads]
 (Thread.isVirtual()을 호출 할 경우 false가 나오긴 하더라.. 제대로 확인 안한 내 잘못이다)
 
 
-## VirtualThreads는 왜 붙어있을까?
+### VirtualThreads는 왜 붙어있을까?
 
 > 처음 글을 쓸 때는 챗GPT의 답변을 그대로 옮겨 적었는데, java 21에서 직접 돌려보니 틀린 내용이라 바로잡는다.
 
@@ -121,7 +121,7 @@ isVirtual : false
 
 -----
 
-# 변경 소스
+## 변경 소스
 
 ```java
     try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {

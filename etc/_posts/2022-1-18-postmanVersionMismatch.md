@@ -15,7 +15,7 @@ comments: true
 
 최신 버전은 가장 따끈한 버그 집합체라는 말이 떠오르고.. 다운그레이드를 마음먹고 구버전을 설치했다.
 
-# Version mismatch detected
+## Version mismatch detected
 
 ```text
 Looks like you've used a newer version of the Postman app on this system. Please download the latest app and try again.
@@ -28,7 +28,7 @@ Looks like you've used a newer version of the Postman app on this system. Please
 
 똑같은 고민을 한 개발자가 절대 없을리 없다.
 
-# 해결책
+## 해결책
 
 ```text
 C:/Users/{user}/AppData/Roaming/Postman

@@ -39,3 +39,33 @@ h1, h2, h3, .h4 {
   .post-summary { margin-bottom: .5rem; word-break: keep-all; overflow-wrap: anywhere; }
   .post-meta { margin-bottom: 0; }
 }
+
+// 코드 복사 버튼. 코드를 가리지 않게 코드 상자 위쪽에 버튼 자리를 둔다
+#_main div.highlighter-rouge {
+  position: relative;
+
+  pre { padding-top: 2.5rem; }
+}
+.copy-btn {
+  position: absolute;
+  top: .4rem;
+  right: -.6rem;
+  padding: .25rem .6rem;
+  border: 1px solid #ccc;
+  border-radius: .25rem;
+  background: #fff;
+  color: #555;
+  font-family: inherit;
+  font-size: .75rem;
+  line-height: 1.4;
+  cursor: pointer;
+
+  &:hover { border-color: #888; color: #222; }
+}
+@media print { .copy-btn { display: none; } }
+
+// 메뉴별 목록: 글이 한 편뿐인 해가 많아 연도 사이 간격을 줄인다
+.layout-list {
+  h2.hr { margin-top: 2rem; margin-bottom: .75rem; padding-bottom: .5rem; }
+  .related-posts { margin-bottom: 0; }
+}
