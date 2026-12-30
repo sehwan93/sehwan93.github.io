@@ -18,10 +18,8 @@ run configuration 에 메인 클래스 설정하고 실행을 눌렀으나 역�
 
 ## Command line is too long. Shorten command line for
 
-![error](/assets/img/20210708/1.jpg)
-
 ```
-Command line is too long. Shorten command line for {프로젝트명} or also for Spring Boot default configuration?
+Error running '{프로젝트명}': Command line is too long. Shorten command line for {프로젝트명} or also for Spring Boot default configuration?
 ```
 
 과거에 spring boot 뿐만 아니라 spring 프로젝트 실행에서도 봤던 에러.
@@ -62,7 +60,9 @@ Command line is too long. Shorten command line for {프로젝트명} or also for
 > Shorten command line 설정 값 변경 
 >> none => JAR manifest
 
-![solve](/assets/img/20210708/2.jpg)
+Run Configuration 창의 Shorten command line 항목을 누르면 none / JAR manifest / @argfile (Java 9+) 세가지가 나온다.
+
+이 중 JAR manifest를 선택하고 Apply, OK를 누른 뒤 다시 실행하면 된다.
 
 
  

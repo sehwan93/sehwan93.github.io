@@ -42,25 +42,25 @@ comments: true
 기존의 이터레이터 코드
 
 ```
-Iterater<dto> iter = list.iterater();
-HashMap<dto> hashMap = new HashMap<>();
+Iterator<Map<String, String>> iter = list.iterator();
+HashMap<String, String> hashMap = new HashMap<>();
 while(iter.hasNext()) {
-    if("xx".eqauls(iter.next().get("A"))) {
+    if("xx".equals(iter.next().get("A"))) {
         hashMap.put("A","A");
         iter.remove();
     }
 }
--- 이 아래는 캐쉬 없는 값들 쿼리 조회
+// 이 아래는 캐쉬 없는 값들 쿼리 조회
 ```
 
 변경한 병렬처리 코드
 ```
 list.parallelStream().forEach(a -> {
-    if("xx".eqauls(iter.next().get("A"))) {
+    if("xx".equals(a.get("A"))) {
         hashMap.put("A","A");
     }
 });
--- 이 아래는 캐쉬 없는 값들 쿼리 조회
+// 이 아래는 캐쉬 없는 값들 쿼리 조회
 ```
 
 ----
@@ -71,7 +71,7 @@ parallelStream을 사용하니까 100개중에 1~2개정도가 Map에 Put을 못
 
 HashMap은 thread-safe하지 못하여 put을 못하는 케이스.
 
-해결 : ConcuurentHashMap 으로 대체하니 해결완료.
+해결 : ConcurrentHashMap 으로 대체하니 해결완료.
 
 
 ----

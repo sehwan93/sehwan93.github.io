@@ -46,56 +46,76 @@ API 자체도 호출량이 많은데 해당 API 호출 시 20개정도의 API를
 
 newVirtualThreadPerTaskExecutor를 만들지만 CompletableFuture 에다가 전달을 하지 않고있었다.
 
-supplyAsync를 사용하면 기본적으로 forkJoinPool을 사용.
+supplyAsync를 사용하면 기본적으로 ForkJoinPool.commonPool을 사용.
 
-java 21의 경우는 forkJoinPool을 또한 내부적으로 가상스레드를 활용할 가능성이 있지만 ForkJoinPool 자체는 여전히 CPU 코어 개수 기반의 제한된 워커 스레드를 사용.
+java 21이라고 해도 commonPool의 워커는 가상스레드가 아니라 플랫폼 스레드이고, 개수도 기본적으로 CPU 코어 개수를 기반으로 제한된다.
 
 
-위의 소스에서 Thread.currentThread().getName() 을 호출 할 경우 
+위의 소스에서 Thread.currentThread() 를 그대로 출력 할 경우
 
 Thread[#107,ForkJoinPool.commonPool-worker-1,5,VirtualThreads]
 
-위와 같은 이름이 나온다.
+위와 같이 나온다.
 
-해당 이름만 보고 버츄얼스레드로 돌고 있다고 착각. 
+마지막의 VirtualThreads만 보고 버츄얼스레드로 돌고 있다고 착각.
 
-챗GPT에 따르면 VirtualThreads가 들어간 이유는 해당 스레드는 ForkJoinPool의 스레드지만 해당 환경이 Java21 환경이므로
-
-ForkJoinPool의 스레드가 가상스레드를 실행하는 플랫폼 스레드의 역할도 할 수 있고 그렇기 때문에 저렇게 이름이 나온 것.
 (Thread.isVirtual()을 호출 할 경우 false가 나오긴 하더라.. 제대로 확인 안한 내 잘못이다)
 
-아래는 챗GPT의 답변
 
+## VirtualThreads는 왜 붙어있을까?
 
-🔥 예제 코드로 확인해보자
-```
-public class VirtualThreadExample {
-    public static void main(String[] args) {
+> 처음 글을 쓸 때는 챗GPT의 답변을 그대로 옮겨 적었는데, java 21에서 직접 돌려보니 틀린 내용이라 바로잡는다.
+
+플랫폼 스레드를 출력하면 Thread[#번호,이름,우선순위,스레드 그룹] 형식으로 나온다.
+
+즉 마지막 값인 VirtualThreads는 스레드의 종류가 아니라 **스레드 그룹의 이름**이다.
+
+예제 코드로 확인해보자
+
+```java
+import java.util.concurrent.CompletableFuture;
+
+public class CommonPoolExample {
+    public static void main(String[] args) throws Exception {
         Runnable task = () -> {
             Thread current = Thread.currentThread();
-            System.out.println("Thread Name: " + current.getName());
-            System.out.println("Is Virtual Thread? " + current.isVirtual());
+            System.out.println(current);
+            System.out.println("getName : " + current.getName());
+            System.out.println("isVirtual : " + current.isVirtual());
         };
 
-        // 가상 스레드 실행
-        Thread vThread = Thread.ofVirtual().start(task);
+        if (args.length > 0) {
+            // 가상스레드에서 supplyAsync, runAsync를 호출하는 경우
+            Thread.ofVirtual().start(() -> CompletableFuture.runAsync(task).join()).join();
+        } else {
+            // 일반 스레드(main)에서 호출하는 경우
+            CompletableFuture.runAsync(task).join();
+        }
     }
 }
 ```
 
-📌 실행 결과 예시:
-Thread Name: VirtualThread[#25]/runnable@ForkJoinPool-1-worker-3
-Is Virtual Thread? true
+워커 스레드는 한번 만들어지면 재사용되기 때문에 두 경우를 따로 실행해야 차이가 보인다. (스레드 번호는 실행 환경마다 다르다)
 
-📌 이 결과가 의미하는 것:
-ForkJoinPool-1-worker-3: 이건 원래 ForkJoinPool에서 실행되는 플랫폼 스레드임.
-하지만 이 위에서 가상 스레드(VirtualThread[#25])가 실행됨.
-즉, ForkJoinPool의 스레드가 일반적인 플랫폼 스레드 역할도 하고, 가상 스레드를 실행하는 역할도 함.
+```
+// 가상스레드에서 호출 : java CommonPoolExample.java virtual
+Thread[#30,ForkJoinPool.commonPool-worker-1,5,VirtualThreads]
+getName : ForkJoinPool.commonPool-worker-1
+isVirtual : false
 
-🚀 결론
-✅ ForkJoinPool의 스레드는 원래 ForkJoinPool의 작업을 실행하는 플랫폼 스레드 역할을 하면서, 가상 스레드를 실행하는 플랫폼 스레드 역할도 할 수 있다.
-❌ ForkJoinPool이 직접 가상 스레드를 만드는 건 아님!
-✅ 하지만 가상 스레드가 실행될 때 ForkJoinPool의 스레드 위에서 실행될 수 있음!
+// 일반 스레드에서 호출 : java CommonPoolExample.java
+Thread[#28,ForkJoinPool.commonPool-worker-1,5,main]
+getName : ForkJoinPool.commonPool-worker-1
+isVirtual : false
+```
+
+워커 스레드를 만들게 한 쪽이 가상스레드면 VirtualThreads, main 스레드면 main이 붙는다. 어느 쪽이든 isVirtual()은 false.
+
+그리고 가상스레드를 실행해주는 스케줄러도 ForkJoinPool이긴 하지만 commonPool과는 별개의 풀이다.
+
+진짜 가상스레드를 출력하면 VirtualThread[#31]/runnable@ForkJoinPool-1-worker-1 처럼 앞부분부터 다르게 나온다.
+
+결론 : 출력된 이름으로 판단하지 말고 isVirtual()로 확인하자.
 
 
 -----

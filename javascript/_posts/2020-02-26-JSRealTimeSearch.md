@@ -18,10 +18,10 @@ input과 keyup 펑션을 이용한 실시간 테이블 검색 기능 입니다.
 ```javascript
 $("#inputSearchText").keyup(function(){
 	var searchText = $(this).val();
-	$("#tableTarget > tbody > tr).hide();
-	var temp = $("#tableTarget > tbody > tr > td:contains('"+ searchText +"');
+	$("#tableTarget > tbody > tr").hide();
+	var temp = $("#tableTarget > tbody > tr > td:contains('"+ searchText +"')");
 	$(temp).parent().show();
-}
+});
 ```
 
 
@@ -33,10 +33,10 @@ $("#inputSearchText").keyup(function(){
 	//keyup 이벤트 발생 시 해당 input의 value 가져오기.
 	var searchText = $(this).val();
 	//실시간 검색이 필요한 table의 모든 행(tr) 숨김 처리
-	$("#tableTarget > tbody > tr).hide();
+	$("#tableTarget > tbody > tr").hide();
 	//해당 table에서 input에 입력한 데이터가 있는 td Element 찾기.
-	var temp = $("#tableTarget > tbody > tr > td:contains('"+ searchText +"');
-	//입력한 데이터가 있는 Elemnet의 부모 Elemnet(td)만 표시.
+	var temp = $("#tableTarget > tbody > tr > td:contains('"+ searchText +"')");
+	//입력한 데이터가 있는 Element의 부모 Element(tr)만 표시.
 	$(temp).parent().show();
-}
+});
 ```
