@@ -61,7 +61,7 @@ MSA 환경에서 거의 모든 프로젝트에서 쓰는 공통적인 정보가 
 
 토픽은 배치가 발행해주고 있기 때문에 토픽명을 0~9까지 나눠서 10초마다 순차적으로 발행하고
 
-ex) 토픽-0 , 토픽-2 , 토픽-9
+ex) 토픽-0 , 토픽-1 , ... , 토픽-9
 
 컨슘하는 프레임워크 소스에선 토픽명뒤에 랜덤으로 숫자를 붙이는 것.
 
@@ -111,16 +111,99 @@ Jitter 패턴은 여러 클라이언트/파드가 동시에 같은 작업을 실
 
 내 기준과 가장 부합했다. 최소한의 변경, 최소한의 종속, 성능까지!
 
-메인스레드에 sleep을 걸면 성능 이슈가 발생할 수도 있을 것 같아서 버츄얼스레드를 사용하는 경우에만 sleep을 걸도록 수정.
-(대부분의 프로젝트가 버츄얼스레드를 사용중이기에 가능)
+### 근데 이것도 파드가 늘어나면 똑같지 않나?
+
+토픽 나누기를 파드가 늘어나면 똑같다고 탈락시켜놓고 할 말은 아니지만..
+
+jitter도 지연 범위를 그대로 두고 파드만 계속 늘리면 결국 똑같은 이슈가 발생할 수 있다.
+
+그래도 차이는 있다.
+
+1. 토픽을 10개로 나누면 파드들이 10번에 걸쳐 뭉쳐서 조회하지만, jitter는 지연 범위 전체에 골고루 흩어져서 조회한다.
+
+2. 파드가 더 늘어나면 지연 범위 값만 늘리면 된다. 토픽도 배치도 건드릴 필요가 없다.
+
+### 적용
+
+메시지를 컨슘하는 건 각 API 서비스들이고, 컨슘하면 별도 스레드에서 DB를 조회하고 있었다.
+
+그 스레드에서 조회하기 직전에 랜덤한 시간만큼 쉬도록 수정. 지연 범위는 최대 2분 정도로 잡았다.
+
+컨슘하는 스레드에서 그대로 쉬면 그동안 다음 메시지를 가져오지 못하고, max.poll.interval.ms(기본 5분)를 넘기면 리밸런싱까지 일어날 수 있으니 별도 스레드에서 쉬어야 한다.
+
+플랫폼 스레드에 sleep을 걸면 그 시간동안 스레드 하나를 계속 붙잡고 있게 되니, 버츄얼스레드를 사용하는 경우에만 sleep을 걸도록 했다.
+
+버츄얼스레드를 안쓰는 프로젝트는 거의 없고, 걔네들은 DB 조회도 얼마 없어서 바로 조회해도 DB에 영향을 주지 못했다.
+
+실제 소스는 아니지만 예제로 효과를 확인해보자. 파드 1000개가 동시에 메시지를 받았다고 가정한 코드이다.
+
+```java
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class JitterExample {
+    static final AtomicInteger running = new AtomicInteger(); // 지금 조회 중인 파드 수
+    static final AtomicInteger peak = new AtomicInteger();    // 동시에 조회한 최대 파드 수
+
+    public static void main(String[] args) {
+        System.out.println("jitter 없음 : 동시 조회 최대 " + run(1000, 0));
+        System.out.println("jitter 10초 : 동시 조회 최대 " + run(1000, 10_000));
+    }
+
+    static int run(int pods, long maxDelayMs) {
+        peak.set(0);
+        try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+            for (int i = 0; i < pods; i++) {
+                executor.execute(() -> {
+                    if (maxDelayMs > 0) {
+                        sleep(ThreadLocalRandom.current().nextLong(maxDelayMs)); // 랜덤하게 쉬었다가
+                    }
+                    findAll(); // 조회
+                });
+            }
+        }
+        return peak.get();
+    }
+
+    // 100ms 걸리는 DB 조회라고 가정
+    static void findAll() {
+        peak.accumulateAndGet(running.incrementAndGet(), Math::max);
+        sleep(100);
+        running.decrementAndGet();
+    }
+
+    static void sleep(long ms) {
+        try {
+            Thread.sleep(ms);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+}
+```
+
+```text
+jitter 없음 : 동시 조회 최대 1000
+jitter 10초 : 동시 조회 최대 21
+```
+
+(랜덤이라 돌릴 때마다 조금씩 다르다)
+
+### 단점
+
+지연되는 동안에는 파드마다 메모리에 들고있는 데이터가 다를 수 있다.
+
+변경이 잦지 않은 데이터라서 괜찮다고 판단했지만, 바로 반영되어야 하는 데이터라면 맞지 않는 방법이다.
+
+----
+
+## 결과
+
+적용 후 DB가 밀리는 현상은 사라졌다.
 
 뭔가 더 멋있게(?) 해결 할 수도 있을 것 같고 AI는 최선의 정답은 아니라고 추가적인 개선을 해야한다고 자꾸 말하지만.
 
 가장 간단하고, 가장 보기쉽고, 가장 안전한 방법이라고 생각했다.
 
 나중에 후임 개발자가 보면 욕하진 않겠지..?
-
-
-
-
-
