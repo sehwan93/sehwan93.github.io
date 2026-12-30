@@ -5,7 +5,7 @@ categories: [oracle]
 comments: true
 ---
 
-오라클 클라우드 가입 중트랜잭션 을 처리하는 중 오류 발생
+오라클 클라우드 가입 중 트랜잭션 을 처리하는 중 오류 발생
 
 
 
@@ -55,7 +55,7 @@ VM은 무료이나 고정 IP가 유료이거나 ( GCP ) 하여 뭔가 하나씩 
 
 > 차마 가족이나 친구의 핸드폰 번호로 가입 할 용기가 없어서 도전 실패..
 
-### 해결책6. https://store-oracle.custhelp.com/app/chat/chat_launch 라이브 채팅 
+### 해결책6. [라이브 채팅](https://store-oracle.custhelp.com/app/chat/chat_launch) 
 
 결론부터 말하자면 이 방법으로 성공했다.
 

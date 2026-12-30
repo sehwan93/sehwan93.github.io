@@ -11,7 +11,7 @@ comments: true
 
 처음엔 그냥 NOT IN 을 하면 되겠지 생각.
 
-~~~
+~~~sql
 SELECT  *
 FROM    ORDER O
 WHERE   GIFT_NO NOT IN (
@@ -27,7 +27,7 @@ WHERE   GIFT_NO NOT IN (
 조인 조건을 아우터로 걸어놓고 키 값이 널인 데이터를 찾도록 했다.
 
 
-~~~
+~~~sql
 SELECT  *
 FROM    ORDER O,GIFT G
 WHERE   O.GIFT_NO  = G.GIFT_NO(+)

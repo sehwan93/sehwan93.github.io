@@ -20,7 +20,7 @@ API 자체도 호출량이 많은데 해당 API 호출 시 20개정도의 API를
 
 # 기존 소스
 
-```
+```java
     try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
         CompletableFuture<responseDto> firstApiResponse = CompletableFuture.supplyAsync(() ->
              service.getApi(reqDto));
@@ -97,7 +97,7 @@ public class CommonPoolExample {
 
 워커 스레드는 한번 만들어지면 재사용되기 때문에 두 경우를 따로 실행해야 차이가 보인다. (스레드 번호는 실행 환경마다 다르다)
 
-```
+```text
 // 가상스레드에서 호출 : java CommonPoolExample.java virtual
 Thread[#30,ForkJoinPool.commonPool-worker-1,5,VirtualThreads]
 getName : ForkJoinPool.commonPool-worker-1
@@ -122,7 +122,7 @@ isVirtual : false
 
 # 변경 소스
 
-```
+```java
     try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
         CompletableFuture<responseDto> firstApiResponse = CompletableFuture.supplyAsync(() ->
              service.getApi(reqDto), executor); // 명시적으로 가상 스레드 전달
@@ -150,6 +150,7 @@ isVirtual : false
 
 thread pin 현상 때문일 것으로 추측 중. 
 
-참고 : https://waterfogsw.tistory.com/72
-참고 : https://wedul.tistory.com/726
+참고 : <https://waterfogsw.tistory.com/72>
+
+참고 : <https://wedul.tistory.com/726>
 

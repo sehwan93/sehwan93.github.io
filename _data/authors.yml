@@ -12,12 +12,8 @@ author1:
     IT기록쌓기.
 
   # This photo will be used in the about section.
-  picture:
-    path:            https://placehold.it/128x128
-    # srcset is optional, but can be used to provide higher res versions for retina displays
-    srcset:
-      1x:            https://placehold.it/128x128
-      2x:            https://placehold.it/256x256
+  # 사진을 넣으려면 assets/img에 파일을 추가하고 아래 주석을 푼다.
+  # picture:         /assets/img/profile.jpg
 
   # Social media icons in sidebar.
   # Comment/uncommet to show/hide. Rearrange to change the order in which they appear.

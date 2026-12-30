@@ -108,6 +108,12 @@ font:                  Noto Sans, Helvetica, Arial, sans-serif
 font_heading:          Roboto Slab, Helvetica, Arial, sans-serif
 
 defaults:
+  # 글에 image를 따로 적지 않으면 링크를 공유할 때 이 이미지가 나온다. (본문에는 보이지 않음)
+  - scope:
+      type:            posts
+    values:
+      image:           /assets/img/og-default.png
+      hide_image:      true
   # `jekyll-seo-tag` will mark collection outputs as `BlogPosting`,
   # but we want them to be `WebPage`s:
   - scope:
@@ -325,7 +331,8 @@ relative_links:
 
 titles_from_headings:
   strip_title:         true
-  collections:         true
+  # `true`면 본문 첫 소제목이 글에 적어둔 title을 덮어쓴다
+  collections:         false
 
 kramdown:
   footnote_backlink:   '&#x21a9;&#xfe0e;'

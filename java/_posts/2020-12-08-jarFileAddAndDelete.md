@@ -24,7 +24,7 @@ comments: true
 
 ## 7zip
 
-https://www.7-zip.org/
+<https://www.7-zip.org/>
 
 위 홈페이지에서 받을 수 있다.
 

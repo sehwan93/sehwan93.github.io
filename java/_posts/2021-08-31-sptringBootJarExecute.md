@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "[SptringBoot] Spring Boot 내장 톰캣 이용한 Jar 실행 방법(포트 변경) 및 80포트 Permission denied 에러"
+title: "[SpringBoot] Spring Boot 내장 톰캣 이용한 Jar 실행 방법(포트 변경) 및 80포트 Permission denied 에러"
 tags: [JAVA,IntelliJ]
 categories: [java]
 comments: true
@@ -10,20 +10,20 @@ comments: true
  일반적인 jar 프로그램 실행과 동일한 방법으로 실행하면 된다
  
 * SpringBoot jar 파일 실행 방법
-```linux
+```bash
  java -jar [이름].jar
 ```
 
  다만 위와 같이 실행 할 경우 테스트용 포트인 8080 포트가 기본 할당된다. 포트를 변경하는 방법은
  
 1. application.properties 파일 변경
-```aidl
+```properties
  server.port = 80
 ```
 
 
-2. 명령어 실행시 Derver.port 옵션 추가
-```aidl
+2. 명령어 실행시 server.port 옵션 추가
+```bash
  java -Dserver.port=80 -jar demo-0.0.1-SNAPSHOT.jar
 ```
 

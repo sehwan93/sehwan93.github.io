@@ -41,7 +41,7 @@ comments: true
 
 기존의 이터레이터 코드
 
-```
+```java
 Iterator<Map<String, String>> iter = list.iterator();
 HashMap<String, String> hashMap = new HashMap<>();
 while(iter.hasNext()) {
@@ -54,7 +54,7 @@ while(iter.hasNext()) {
 ```
 
 변경한 병렬처리 코드
-```
+```java
 list.parallelStream().forEach(a -> {
     if("xx".equals(a.get("A"))) {
         hashMap.put("A","A");
@@ -81,7 +81,7 @@ HashMap은 thread-safe하지 못하여 put을 못하는 케이스.
 Unknown redis exception; nested exception is java.util.concurrent.RejectedExecutionException: Thread limit exceeded replacing blocked worker
 
 hashMap을 처리하고 나니 트래픽이 몰릴 경우 위와 같은 이슈가 발생.
-( 참고 : https://stackoverflow.com/questions/54403451/lettuce-rediscache-throws-java-util-concurrent-rejectedexecutionexception-thread)
+( 참고 : <https://stackoverflow.com/questions/54403451/lettuce-rediscache-throws-java-util-concurrent-rejectedexecutionexception-thread> )
 
 병렬로 레디스를 호출하다 보니 명령완료가 기다리는 스레드가 쌓일 경우 해당 익셉션이 발생할 수 있다고한다.
 

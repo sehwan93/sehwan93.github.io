@@ -51,7 +51,7 @@ iBatis의 selectKey를 통해 Insert 하면서 동시에 key값을 받아오는 
 					)
 			 VALUES (
 					#userCd#,
-					'테스트',
+					'테스트'
 					)
 	</insert>
 ```

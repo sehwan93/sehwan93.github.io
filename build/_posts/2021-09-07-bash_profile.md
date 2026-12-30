@@ -20,11 +20,11 @@ comments: true
 
 고로 일반적인 경우 위치는 당연히 해당 유저의 홈 디렉토리에 위치한다.
 
-```aidl
-//홈 디렉터리 이동
+```bash
+# 홈 디렉터리 이동
 cd ~
 
-//.bash_profile파일 열기
+# .bash_profile파일 열기
 vi .bash_profile
 ```
 
@@ -34,8 +34,8 @@ vi .bash_profile
 
 위와 같은 파일들은 bash가 실행 될 때 불러오기 때문에 수정한 파일은 적용이 되지 않은 것.
 이런 경우에는 source 명령어를 통해 바로 적용 시킬 수 있다.
-```aidl
-//bash_profile 파일 적용
+```bash
+# bash_profile 파일 적용
 source ~/.bash_profile
 ```
 

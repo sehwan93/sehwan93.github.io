@@ -15,8 +15,8 @@ comments: true
 
 # Version mismatch detected
 
-```
-Looks like you`ve used a newer version of the Postman mapp on this system. Please download the lastest app ans try again.
+```text
+Looks like you've used a newer version of the Postman app on this system. Please download the latest app and try again.
 
 ```
 
@@ -28,7 +28,7 @@ Looks like you`ve used a newer version of the Postman mapp on this system. Pleas
 
 # 해결책
 
-```
-C:/user/{user}/AppData/Roaming/Postman
+```text
+C:/Users/{user}/AppData/Roaming/Postman
 ```
 해당 경로를 삭제하고 구버전을 재설치 하면 정상적으로 실행이 된다.

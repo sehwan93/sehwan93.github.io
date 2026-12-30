@@ -22,7 +22,7 @@ MAVEN Setting 파일이 default 파일로 되있어서 MAVEN 에러가 발생해
 
 이제 되겠거니 하고 서버를 올렸더니
 
-```
+```text
 	LifecycleProcessor not initialized - call 'refresh' before invoking lifecycle methods via the context 
 ```
 
@@ -40,7 +40,7 @@ Maven Install 을 먼저 해보려고 했더니
 
 또 다시 발생한 에러..
 
-```
+```text
 org.apache.maven.plugin.CompilationFailureException: Compilation failure
         Unable to locate the Javac Compiler in:
         [개인 로컬의 JAVA_HOME]\jre6\..\lib\tools.jar
@@ -62,7 +62,7 @@ JDK 설정 문제로 MAVEN Library를 제대로 받아오지 못하고 있었던
 
 기존 환경과 동일하게 JDK를 설정하고 MAVEN Install 하니 정상 작동.
 
-MAVEN Intall을 성공 시키고
+MAVEN Install을 성공 시키고
 
 서버를 올리니 서버도 정상적으로 올라갔다.
 
@@ -71,10 +71,10 @@ MAVEN Intall을 성공 시키고
 *정리*
 1. LifecycleProcessor not initialized - call 'refresh' before invoking lifecycle methods via the context 에러 발생
 2. 위의 에러는 Spring 버전 차이로 발생할 수 있음
-3. MAVEN Intall 하여 제대로 된 Library 받아오려고 시도
-4. JDK 설정 문제로 MAVEN Intall이 제대로 되지 않음
-5. JDK 설정을 제대로 하고 난 후 MAVEN Intall
-6. MAVEN Intall 성공 후 서버 올리니 해결!
+3. MAVEN Install 하여 제대로 된 Library 받아오려고 시도
+4. JDK 설정 문제로 MAVEN Install이 제대로 되지 않음
+5. JDK 설정을 제대로 하고 난 후 MAVEN Install
+6. MAVEN Install 성공 후 서버 올리니 해결!
 
 
 

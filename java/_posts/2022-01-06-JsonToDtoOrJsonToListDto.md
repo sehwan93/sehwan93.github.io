@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "[JAVA] Java Map To Dto / List<Map> To List<Dto> 또는 Json to Map / JsonArray to List "
+title: "[JAVA] Java Map To Dto / List&lt;Map&gt; To List&lt;Dto&gt; 또는 Json to Map / JsonArray to List "
 tags: [JAVA]
 categories: [java]
 comments: true
@@ -8,7 +8,7 @@ comments: true
 
 웹 개발자라면 이제 뗄레야 뗄 수 없는 Json.
 
-Json으로 받아온 데이터들을 보통 Map,List<Map>이나 DTO,List<Dto> 로 많이 컨버팅 해서 사용한다.
+Json으로 받아온 데이터들을 보통 `Map`,`List<Map>`이나 `DTO`,`List<Dto>` 로 많이 컨버팅 해서 사용한다.
 
 또한 json을 map으로 받아온 데이터를 Dto로 변환해서 사용하는 경우도 있는데
 
@@ -17,7 +17,7 @@ Json으로 받아온 데이터들을 보통 Map,List<Map>이나 DTO,List<Dto> �
 
 * 사용 라이브러리
 ```java
- import com.fasterxml.jackson.databind.ObjectMapper
+ import com.fasterxml.jackson.databind.ObjectMapper;
 ```
 
 * 선언
@@ -31,21 +31,21 @@ Json으로 받아온 데이터들을 보통 Map,List<Map>이나 DTO,List<Dto> �
  Dto result = mapper.convertValue(testMap,Dto.class);
 ```
 
-* JSON TO Dtp(Map)
+* JSON TO Dto(Map)
 ```java
- Dto result = mapper.readValue(jsonStrong,Dto.class);
- Map<String,Object> result = mapper.readValue(jsonStrong,Map.class);
+ Dto result = mapper.readValue(jsonString,Dto.class);
+ Map<String,Object> result = mapper.readValue(jsonString,Map.class);
 ```
 
-* List<Map> TO List<Dto>
+* `List<Map>` TO `List<Dto>`
 ```java
- List<Dto> result = mapper.convertValue(testList,Mapper.getTypeFactory().defaultInstanct().constructCollectionType(List.class, Dto.class));
+ List<Dto> result = mapper.convertValue(testList,mapper.getTypeFactory().constructCollectionType(List.class, Dto.class));
 ```
 
-* JsonArray TO List<Dto>
+* JsonArray TO `List<Dto>`
 ```java
- List<Dto> result = mapper.readValue(testString,Mapper.getTypeFactory().defaultInstanct().constructCollectionType(List.class, Dto.class));
- List<Map<String,Object>> result = mapper.readValue(testString,Mapper.getTypeFactory().defaultInstanct().constructCollectionType(List.class, Map.class));
+ List<Dto> result = mapper.readValue(testString,mapper.getTypeFactory().constructCollectionType(List.class, Dto.class));
+ List<Map<String,Object>> result = mapper.readValue(testString,mapper.getTypeFactory().constructCollectionType(List.class, Map.class));
 ```
 
 readValue와 convertValue의 차이는 

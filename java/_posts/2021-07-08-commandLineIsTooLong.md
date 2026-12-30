@@ -18,7 +18,7 @@ run configuration 에 메인 클래스 설정하고 실행을 눌렀으나 역�
 
 ## Command line is too long. Shorten command line for
 
-```
+```text
 Error running '{프로젝트명}': Command line is too long. Shorten command line for {프로젝트명} or also for Spring Boot default configuration?
 ```
 

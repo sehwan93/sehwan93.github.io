@@ -35,6 +35,20 @@ Java Double value = 0.01 changes to 0.009999999999999787 라는 StackOverflow �
 
 정확한 숫자 계산을 위해서는 BigDecimal을 사용해야 한다는 깨달음을 다시 얻고 문제 해결.
 
+단, BigDecimal을 만들 때 double을 그대로 넣으면 오차까지 같이 들어가므로 **문자열로 넣어야 한다.**
+
+예를 들어 3,000원의 3.6%는 108원이지만
+
+```java
+BigDecimal price = new BigDecimal("3000");
+
+// double을 넣은 경우 : 107
+price.multiply(new BigDecimal(0.036)).setScale(0, RoundingMode.DOWN);
+
+// 문자열을 넣은 경우 : 108
+price.multiply(new BigDecimal("0.036")).setScale(0, RoundingMode.DOWN);
+```
+
 
 
 

@@ -14,8 +14,7 @@ description: >
 # You can show the description on the page by deleting this line:
 hide_description: false
 
-# TODO
-image: /assets/img/blog/hydejack-8.png
+image: /assets/img/og-default.png
 ---
 
 안녕하세요. 반갑습니다.

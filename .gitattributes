@@ -1,0 +1,2 @@
+# 줄바꿈이 CRLF면 Jekyll이 글 요약(excerpt)을 자르지 못한다
+*.md text eol=lf

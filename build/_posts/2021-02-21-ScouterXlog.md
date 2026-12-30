@@ -6,7 +6,7 @@ categories: [build]
 comments: true
 ---
 
-Apcahe + Tomcat + Java + Scouter 사용 중.
+Apache + Tomcat + Java + Scouter 사용 중.
 
 오픈소스 모니터링 APM 툴로 사용중인 Scouter.
 

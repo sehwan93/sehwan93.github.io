@@ -22,9 +22,9 @@ PWA의 도입으로 유저들이 조금은 편해질 줄 알았는데 거의 활
  
 구글링을 열심히 해보니 이미 알려진 크롬 이슈인 듯 하다. 
 
-https://github.com/react-native-community/react-native-webview/issues/671
+<https://github.com/react-native-webview/react-native-webview/issues/671>
 
-https://bugs.chromium.org/p/chromium/issues/detail?id=977784
+<https://bugs.chromium.org/p/chromium/issues/detail?id=977784>
 
 해결책은 웹뷰일 경우 서비스워커를 등록 해제하는 코드가 나와있었다.
 

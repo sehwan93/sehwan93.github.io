@@ -46,7 +46,7 @@ Java에서 넘긴 파라미터 중 NULL이 있을 경우 발생한다고 한다.
 
 파라미터에 NULL을 허용 하는 방법이 따로 있었고. 당연하게 그렇게 해왔었는데. 그렇게 안되어 있는 코드가 있었다.
 
-```
+```sql
 --NULL을 허용하지 않은 파라미터
 #{param}
 
@@ -61,7 +61,7 @@ NULL
 
 mybatis XML 설정 파일에 NULL을 허용하는 방법이 있다고 한다. ( 필자는 혼자 개발하는 시스템이 아니기에 적용하진 않았다. )
 
-```
+```xml
 <settings> 
     <setting name="cacheEnabled" value="false" />
     <setting name="jdbcTypeForNull" value="NULL" /> 
