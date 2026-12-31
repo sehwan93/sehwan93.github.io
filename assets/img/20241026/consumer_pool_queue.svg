@@ -1,0 +1,56 @@
+<svg width="100%" viewBox="0 0 680 380" role="img" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <title>리스너가 기다리지 않을 때와 기다릴 때의 커넥션 풀</title>
+  <desc>subscribe로 던져놓고 끝내면 메시지를 계속 가져와 커넥션 풀 앞에 요청이 쌓이고, 끝날 때까지 기다리면 정해둔 개수만큼만 풀에 요청한다</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5f6d76"/></marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c0392b"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1e7a4c"/></marker>
+  </defs>
+  <rect x="1" y="1" width="678" height="378" rx="10" fill="#ffffff" stroke="#d5dbe0"/>
+
+  <text x="24" y="34" font-size="15" font-weight="700" fill="#193747">subscribe() : 기다리지 않음</text>
+  <rect x="24" y="80" width="84" height="48" rx="6" fill="#eef1f3"/>
+  <text x="66" y="109" font-size="13" text-anchor="middle" fill="#37464f">카프카</text>
+  <line x1="108" y1="104" x2="146" y2="104" stroke="#5f6d76" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="148" y="80" width="92" height="48" rx="6" fill="#cfe5f5"/>
+  <text x="194" y="109" font-size="13" text-anchor="middle" fill="#123c56">리스너</text>
+  <path d="M194 80 V60 H66 V78" fill="none" stroke="#c0392b" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+  <text x="130" y="54" font-size="12" text-anchor="middle" fill="#c0392b">바로 다음 메시지</text>
+  <line x1="240" y1="104" x2="270" y2="104" stroke="#5f6d76" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="272" y="74" width="170" height="60" rx="6" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/>
+  <g fill="#f6cfca">
+    <rect x="280" y="82" width="14" height="44" rx="2"/><rect x="298" y="82" width="14" height="44" rx="2"/><rect x="316" y="82" width="14" height="44" rx="2"/><rect x="334" y="82" width="14" height="44" rx="2"/><rect x="352" y="82" width="14" height="44" rx="2"/><rect x="370" y="82" width="14" height="44" rx="2"/><rect x="388" y="82" width="14" height="44" rx="2"/><rect x="406" y="82" width="14" height="44" rx="2"/><rect x="424" y="82" width="10" height="44" rx="2"/>
+  </g>
+  <text x="357" y="155" font-size="13" font-weight="700" text-anchor="middle" fill="#c0392b">줄이 계속 길어짐 → 타임아웃</text>
+  <line x1="442" y1="104" x2="472" y2="104" stroke="#5f6d76" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="474" y="80" width="96" height="48" rx="6" fill="#cfe5f5"/>
+  <text x="522" y="100" font-size="13" text-anchor="middle" fill="#123c56">커넥션 풀</text>
+  <text x="522" y="118" font-size="12" text-anchor="middle" fill="#123c56">16개</text>
+  <line x1="570" y1="104" x2="600" y2="104" stroke="#5f6d76" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="602" y="80" width="54" height="48" rx="6" fill="#eef1f3"/>
+  <text x="629" y="109" font-size="13" text-anchor="middle" fill="#37464f">API</text>
+
+  <line x1="24" y1="186" x2="656" y2="186" stroke="#d5dbe0"/>
+
+  <text x="24" y="220" font-size="15" font-weight="700" fill="#193747">flatMap 4 + blockLast() : 끝날 때까지 기다림</text>
+  <rect x="24" y="266" width="84" height="48" rx="6" fill="#eef1f3"/>
+  <text x="66" y="295" font-size="13" text-anchor="middle" fill="#37464f">카프카</text>
+  <line x1="108" y1="290" x2="146" y2="290" stroke="#5f6d76" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="148" y="266" width="92" height="48" rx="6" fill="#cfe5f5"/>
+  <text x="194" y="295" font-size="13" text-anchor="middle" fill="#123c56">리스너</text>
+  <path d="M194 266 V246 H66 V264" fill="none" stroke="#1e7a4c" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+  <text x="130" y="240" font-size="12" text-anchor="middle" fill="#1e7a4c">다 끝나면 다음 메시지</text>
+  <line x1="240" y1="290" x2="270" y2="290" stroke="#5f6d76" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="272" y="260" width="170" height="60" rx="6" fill="none" stroke="#1e7a4c" stroke-width="2" stroke-dasharray="5 4"/>
+  <g fill="#cdeadb">
+    <rect x="388" y="268" width="14" height="44" rx="2"/><rect x="406" y="268" width="14" height="44" rx="2"/><rect x="424" y="268" width="10" height="44" rx="2"/>
+  </g>
+  <text x="357" y="341" font-size="13" font-weight="700" text-anchor="middle" fill="#1e7a4c">동시에 4건까지만 → 줄이 짧음</text>
+  <line x1="442" y1="290" x2="472" y2="290" stroke="#5f6d76" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="474" y="266" width="96" height="48" rx="6" fill="#cfe5f5"/>
+  <text x="522" y="286" font-size="13" text-anchor="middle" fill="#123c56">커넥션 풀</text>
+  <text x="522" y="304" font-size="12" text-anchor="middle" fill="#123c56">16개</text>
+  <line x1="570" y1="290" x2="600" y2="290" stroke="#5f6d76" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="602" y="266" width="54" height="48" rx="6" fill="#eef1f3"/>
+  <text x="629" y="295" font-size="13" text-anchor="middle" fill="#37464f">API</text>
+</svg>
