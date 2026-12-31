@@ -1,0 +1,37 @@
+<svg width="100%" viewBox="0 0 680 370" role="img" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <title>preStop 유무에 따른 파드 종료 타이밍</title>
+  <desc>preStop이 없으면 요청이 아직 들어오는 동안 앱이 먼저 종료되어 503이 발생하고, preStop에서 10초를 쉬면 요청이 끊긴 뒤에 앱이 종료된다</desc>
+  <rect x="1" y="1" width="678" height="368" rx="10" fill="#ffffff" stroke="#d5dbe0"/>
+
+  <text x="24" y="36" font-size="15" font-weight="700" fill="#193747">preStop 없음</text>
+  <text x="24" y="73" font-size="13" fill="#4a5a64">들어오는 요청</text>
+  <rect x="130" y="54" width="200" height="30" rx="4" fill="#cfe5f5"/>
+  <text x="230" y="74" font-size="13" text-anchor="middle" fill="#123c56">아직 들어옴 (전파 중)</text>
+  <rect x="330" y="54" width="320" height="30" rx="4" fill="#eef1f3"/>
+  <text x="490" y="74" font-size="13" text-anchor="middle" fill="#5f6d76">안 들어옴</text>
+  <text x="24" y="113" font-size="13" fill="#4a5a64">앱</text>
+  <rect x="130" y="94" width="270" height="30" rx="4" fill="#f6cfca"/>
+  <text x="230" y="114" font-size="13" text-anchor="middle" fill="#7a1f14">SIGTERM, 새 요청 거부</text>
+  <rect x="126" y="48" width="208" height="82" rx="6" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="230" y="149" font-size="14" font-weight="700" text-anchor="middle" fill="#c0392b">이 구간의 요청이 503</text>
+
+  <line x1="24" y1="172" x2="656" y2="172" stroke="#d5dbe0"/>
+
+  <text x="24" y="204" font-size="15" font-weight="700" fill="#193747">preStop sleep 10</text>
+  <text x="24" y="241" font-size="13" fill="#4a5a64">들어오는 요청</text>
+  <rect x="130" y="222" width="200" height="30" rx="4" fill="#cfe5f5"/>
+  <text x="230" y="242" font-size="13" text-anchor="middle" fill="#123c56">아직 들어옴 (전파 중)</text>
+  <rect x="330" y="222" width="320" height="30" rx="4" fill="#eef1f3"/>
+  <text x="490" y="242" font-size="13" text-anchor="middle" fill="#5f6d76">안 들어옴</text>
+  <text x="24" y="281" font-size="13" fill="#4a5a64">앱</text>
+  <rect x="130" y="262" width="270" height="30" rx="4" fill="#cdebd6"/>
+  <text x="265" y="282" font-size="13" text-anchor="middle" fill="#17542c">sleep 10, 평소처럼 요청 처리</text>
+  <rect x="400" y="262" width="250" height="30" rx="4" fill="#f6cfca"/>
+  <text x="525" y="282" font-size="13" text-anchor="middle" fill="#7a1f14">SIGTERM, 종료</text>
+
+  <line x1="130" y1="318" x2="646" y2="318" stroke="#4a5a64" stroke-width="1.5"/>
+  <path d="M646 313 L655 318 L646 323 Z" fill="#4a5a64"/>
+  <line x1="130" y1="312" x2="130" y2="324" stroke="#4a5a64" stroke-width="1.5"/>
+  <text x="130" y="343" font-size="13" text-anchor="middle" fill="#4a5a64">파드 삭제 시작</text>
+  <text x="640" y="343" font-size="13" text-anchor="middle" fill="#4a5a64">시간</text>
+</svg>
