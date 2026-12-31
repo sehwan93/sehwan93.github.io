@@ -1,0 +1,60 @@
+<svg width="100%" viewBox="0 0 680 400" role="img" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <title>JSON 파싱을 어떤 스레드가 하는지 비교</title>
+  <desc>reactiveRedisTemplate은 이벤트 루프 스레드 하나가 모든 JSON 파싱을 하고, 가상 스레드에서 redisTemplate을 쓰면 이벤트 루프는 바이트만 넘기고 각 가상 스레드가 파싱한다</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5f6d76"/></marker>
+  </defs>
+  <rect x="1" y="1" width="678" height="398" rx="10" fill="#ffffff" stroke="#d5dbe0"/>
+
+  <text x="24" y="34" font-size="15" font-weight="700" fill="#193747">reactiveRedisTemplate : 파싱도 이벤트 루프가</text>
+  <rect x="24" y="86" width="84" height="48" rx="6" fill="#eef1f3"/>
+  <text x="66" y="115" font-size="13" text-anchor="middle" fill="#37464f">레디스</text>
+  <line x1="108" y1="110" x2="148" y2="110" stroke="#5f6d76" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="150" y="58" width="330" height="104" rx="6" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="315" y="80" font-size="13" text-anchor="middle" fill="#123c56">이벤트 루프 스레드 1개</text>
+  <g fill="#f6cfca">
+    <rect x="164" y="94" width="70" height="32" rx="4"/><rect x="241" y="94" width="70" height="32" rx="4"/><rect x="318" y="94" width="70" height="32" rx="4"/><rect x="395" y="94" width="70" height="32" rx="4"/>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#7b241c">
+    <text x="199" y="114">파싱 1</text><text x="276" y="114">파싱 2</text><text x="353" y="114">파싱 3</text><text x="430" y="114">파싱 4</text>
+  </g>
+  <text x="315" y="149" font-size="13" font-weight="700" text-anchor="middle" fill="#c0392b">한 줄로 하나씩</text>
+  <line x1="480" y1="110" x2="542" y2="110" stroke="#5f6d76" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="544" y="86" width="112" height="48" rx="6" fill="#eef1f3"/>
+  <text x="600" y="115" font-size="13" text-anchor="middle" fill="#37464f">응답 1 ~ 4</text>
+
+  <line x1="24" y1="186" x2="656" y2="186" stroke="#d5dbe0"/>
+
+  <text x="24" y="220" font-size="15" font-weight="700" fill="#193747">가상 스레드 + redisTemplate : 파싱은 각자</text>
+  <rect x="24" y="286" width="84" height="48" rx="6" fill="#eef1f3"/>
+  <text x="66" y="315" font-size="13" text-anchor="middle" fill="#37464f">레디스</text>
+  <line x1="108" y1="310" x2="148" y2="310" stroke="#5f6d76" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="150" y="280" width="112" height="60" rx="6" fill="#cfe5f5"/>
+  <text x="206" y="306" font-size="13" text-anchor="middle" fill="#123c56">이벤트 루프</text>
+  <text x="206" y="325" font-size="12" text-anchor="middle" fill="#123c56">바이트만 전달</text>
+  <g stroke="#5f6d76" stroke-width="1.5">
+    <line x1="262" y1="310" x2="306" y2="255" marker-end="url(#arrow)"/>
+    <line x1="262" y1="310" x2="306" y2="292" marker-end="url(#arrow)"/>
+    <line x1="262" y1="310" x2="306" y2="329" marker-end="url(#arrow)"/>
+    <line x1="262" y1="310" x2="306" y2="366" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="#cdeadb">
+    <rect x="308" y="240" width="172" height="30" rx="4"/><rect x="308" y="277" width="172" height="30" rx="4"/><rect x="308" y="314" width="172" height="30" rx="4"/><rect x="308" y="351" width="172" height="30" rx="4"/>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#14532d">
+    <text x="394" y="259">가상 스레드 : 파싱 1</text><text x="394" y="296">가상 스레드 : 파싱 2</text><text x="394" y="333">가상 스레드 : 파싱 3</text><text x="394" y="370">가상 스레드 : 파싱 4</text>
+  </g>
+  <g stroke="#5f6d76" stroke-width="1.5">
+    <line x1="480" y1="255" x2="542" y2="255" marker-end="url(#arrow)"/>
+    <line x1="480" y1="292" x2="542" y2="292" marker-end="url(#arrow)"/>
+    <line x1="480" y1="329" x2="542" y2="329" marker-end="url(#arrow)"/>
+    <line x1="480" y1="366" x2="542" y2="366" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="#eef1f3">
+    <rect x="544" y="240" width="112" height="30" rx="4"/><rect x="544" y="277" width="112" height="30" rx="4"/><rect x="544" y="314" width="112" height="30" rx="4"/><rect x="544" y="351" width="112" height="30" rx="4"/>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#37464f">
+    <text x="600" y="259">응답 1</text><text x="600" y="296">응답 2</text><text x="600" y="333">응답 3</text><text x="600" y="370">응답 4</text>
+  </g>
+  <text x="600" y="220" font-size="13" font-weight="700" text-anchor="middle" fill="#1e7a4c">동시에 처리</text>
+</svg>
